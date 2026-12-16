@@ -6,6 +6,7 @@ import SiteNav from '../components/layout/SiteNav.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import LocalSEO from '../components/core/LocalSEO.astro';
 import Analytics from '../components/layout/Analytics.astro';
+import InKind from '../components/layout/InKind.astro';
 import ConsentBanner from '../components/layout/ConsentBanner.astro';
 import MobileActionBar from '../components/layout/MobileActionBar.astro';
 import type { PageSeoProps } from '../types/seo';
@@ -35,6 +36,7 @@ const { transparentNav = true, ...seoProps } = Astro.props;
     <meta name="theme-color"     content="#0A0806" />
 
     <Analytics />
+    <InKind />
   </head>
 
   <body class="public-site bg-obsidian text-parchment font-sans antialiased overflow-x-hidden">

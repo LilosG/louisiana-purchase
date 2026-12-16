@@ -1,0 +1,46 @@
+<script is:inline>
+  (function () {
+    var KEY = 'lilos-inkind-consent-v1';
+    var SRC = 'https://inkindscript.com/inkind.js';
+
+    function choice() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+
+    function clearVendorCookies() {
+      document.cookie.split(';').forEach(function (part) {
+        var name = part.split('=')[0].trim();
+        if (name === 'device_id' || name === 'session_id' || name === 'last_activity' || name.startsWith('a0pc93l9')) {
+          document.cookie = name + '=; Max-Age=0; path=/';
+        }
+      });
+    }
+
+    function load() {
+      if (navigator.globalPrivacyControl === true || choice() === 'declined') return;
+      if (document.querySelector('script[src="' + SRC + '"]')) return;
+      var script = document.createElement('script');
+      script.src = SRC;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    window.lilosInKind = {
+      choice: choice,
+      accept: function () {
+        if (navigator.globalPrivacyControl === true) return;
+        try { localStorage.setItem(KEY, 'accepted'); } catch (e) { return; }
+        load();
+      },
+      decline: function () {
+        try { localStorage.setItem(KEY, 'declined'); } catch (e) {}
+        clearVendorCookies();
+        // The vendor provides no teardown API. A reload ends an active instance.
+        if (document.querySelector('script[src="' + SRC + '"]')) window.location.reload();
+      }
+    };
+
+    if (navigator.globalPrivacyControl === true || choice() === 'declined') clearVendorCookies();
+    load();
+  })();
+</script>

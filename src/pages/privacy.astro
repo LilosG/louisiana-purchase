@@ -6,7 +6,7 @@ const address = venue.address;
 const email = import.meta.env.PUBLIC_VENUE_EMAIL || venue.emailFallback;
 const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
 ---
-<LegalPage title="Privacy Policy" description="How Louisiana Purchase handles website analytics, customer inquiries, and AI-enabled business messaging, with privacy choices and contact details.">
+<LegalPage title="Privacy Policy" description="How Louisiana Purchase handles website analytics, inKind promotional offers, customer inquiries, and AI-enabled business messaging, with privacy choices and contact details.">
     <p>This policy explains how {venue.name} (“we,” “us,” or “our”) handles personal information in connection with this website, customer inquiries, and business messaging, including Google Business Profile AI-enabled messaging when available.</p>
 
     <h2>Information We Collect and Why</h2>
@@ -14,7 +14,8 @@ const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
       <li><strong>Inquiries and correspondence:</strong> Your name, email address, phone number, message, and details you choose to provide, such as an event date or party size. We use these to answer questions, follow up on requests, and assist with restaurant services.</li>
       <li><strong>Business messaging:</strong> When you message us, we may receive your phone number, available profile information, messages and attachments you send, and related conversation and delivery information. We use this information to provide automated or staff responses and manage your inquiry.</li>
       <li><strong>Website activity:</strong> Google Analytics may collect pages viewed, referring websites, approximate location derived from IP address, device and browser information, and online identifiers such as analytics cookie IDs. We use this to measure traffic and interactions, such as reservation, ordering, gift card, and phone link clicks, and improve the website.</li>
-      <li><strong>Privacy preferences:</strong> This website stores your analytics preference locally in your browser so it can honor your choice.</li>
+      <li><strong>Promotional offers (inKind):</strong> inKind's script loads automatically to display promotional offers. It uses cookies and browser and device identification, and it records the page address, offer impressions, and popup interactions. inKind uses this information to display and measure promotional offers.</li>
+      <li><strong>Privacy preferences:</strong> This website stores your analytics and inKind preferences locally in your browser so it can honor your choices.</li>
     </ul>
 
     <h2>Google Business Profile and AI-Enabled Messaging</h2>
@@ -24,7 +25,8 @@ const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
     <p>Please do not send payment card or bank details, passwords, government identification numbers, or sensitive medical information in chat. For allergies or dietary requirements, contact restaurant staff directly before ordering; automated answers should not be relied upon for food safety.</p>
 
     <h2>How Information Is Shared</h2>
-    <p>Information may be processed by authorized restaurant staff and service providers supporting our website, analytics, communications, and customer service. Messaging also involves Google and participating carriers as described above. We may disclose information where required by law or reasonably necessary to protect safety, prevent fraud, or defend legal rights.</p>
+    <p>Information may be processed by authorized restaurant staff and service providers supporting our website, analytics, offers, communications, and customer service. Messaging also involves Google and participating carriers as described above. We may disclose information where required by law or reasonably necessary to protect safety, prevent fraud, or defend legal rights.</p>
+    <p>Offer impression and interaction data and browser and device identifiers are sent to inKind, which provides the promotional offers shown on this website.</p>
     <p>Our website links to services such as OpenTable for reservations and Toast for ordering, gift cards, and event inquiries. Information you submit through those services is handled under their privacy policies and may also be provided to us to fulfill your request. Review <a href="https://www.opentable.com/legal/privacy-policy">OpenTable's Privacy Policy</a> and <a href="https://pos.toasttab.com/privacy">Toast's Privacy Statement</a> before using those services.</p>
 
     <h2>Website Analytics</h2>
@@ -37,7 +39,17 @@ const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
             <p class="privacy-choices__status" id="privacy-status">Loading&hellip;</p>
             <button type="button" class="privacy-choices__btn" id="privacy-toggle">Loading&hellip;</button>
           </div>
+<p>inKind promotional offers load automatically unless you disable them below or your browser sends a Global Privacy Control signal. Your Google Analytics choice is separate from your inKind choice.</p>
+<div class="privacy-choices" id="inkind-choices-panel">
+  <p class="privacy-choices__status" id="inkind-status">Loading&hellip;</p>
+  <button type="button" class="privacy-choices__btn" id="inkind-decline">Disable inKind</button>
+  <button type="button" class="privacy-choices__btn" id="inkind-accept">Enable inKind</button>
+</div>
+<p>Disabling inKind reloads this page to stop its running script and prevents it from loading on later pages.</p>
 
+
+    <h2>About inKind</h2>
+    <p>inKind loads automatically and may show a promotional offer. Its script sets session and device ID cookies, uses browser and device properties to create an identifier, and sends the page address, offer impressions, and popup interactions to inKind. You can disable inKind under Your Privacy Choices above. Disabling reloads the page to stop the running script, and inKind will not load on later pages unless you enable it again. If your browser sends a Global Privacy Control signal, inKind does not load. Its privacy practices are described in the <a href="https://www.inkind.com/privacy" target="_blank" rel="noopener noreferrer">inKind Privacy Policy</a>.</p>
 
     <h2>Messaging Choices and Privacy Requests</h2>
     <p>You can stop business messages by replying STOP or using the block or unsubscribe options in your messaging app. For help, or to request access to, correction of, or deletion of information we hold about you, contact us using the details below. We may need to verify your identity, and legal requirements or the rights of others may limit a request. Requests concerning information held independently by Google, your carrier, or a booking or ordering provider should also be directed to that provider.</p>
@@ -45,6 +57,7 @@ const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
 
     <h2>Retention and Security</h2>
     <p>Retention depends on the type of information, the purpose of the inquiry or transaction, applicable service settings, and legal or recordkeeping requirements. Contact us for information about a particular record or to request deletion. Google, carriers, and other providers apply their own retention practices to information they hold; deleting information from our records does not necessarily delete their copies.</p>
+    <p>inKind's session and device ID cookies are set for up to 365 days. Contact inKind for information about its server-side data retention.</p>
     <p>No internet transmission or storage system can be guaranteed completely secure. Please use the designated reservation or ordering provider for payment information rather than sending it by email or chat.</p>
 
     <h2>Children's Privacy</h2>
@@ -135,6 +148,43 @@ const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
   })();
 </script>
 
+<script is:inline>
+  (function () {
+    var statusEl = document.getElementById('inkind-status');
+    var acceptBtn = document.getElementById('inkind-accept');
+    var declineBtn = document.getElementById('inkind-decline');
+
+    function isGPC() {
+      return navigator.globalPrivacyControl === true;
+    }
+
+    function render() {
+      if (!statusEl || !acceptBtn || !declineBtn) return;
+      var choice = window.lilosInKind ? window.lilosInKind.choice() : null;
+      statusEl.textContent = isGPC()
+        ? 'inKind: blocked by Global Privacy Control'
+        : choice === 'declined' ? 'inKind: disabled' : 'inKind: enabled';
+      acceptBtn.disabled = isGPC() || choice !== 'declined';
+      declineBtn.disabled = isGPC() || choice === 'declined';
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function () {
+        if (window.lilosInKind) window.lilosInKind.accept();
+        render();
+      });
+    }
+    if (declineBtn) {
+      declineBtn.addEventListener('click', function () {
+        if (window.lilosInKind) window.lilosInKind.decline();
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>
+
 <style>
   .privacy-choices {
     background: rgba(201, 168, 76, 0.06);
@@ -171,5 +221,10 @@ const phone = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
 
   .privacy-choices__btn:hover {
     background: var(--color-parchment);
+  }
+
+  .privacy-choices__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 </style>
