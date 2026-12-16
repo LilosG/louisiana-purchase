@@ -1,4 +1,5 @@
 ---
+import { pagePath } from '../../utils/page-path';
 // src/components/layout/SiteNav.astro
 // Louisiana Purchase — Site Navigation
 // Desktop nav shows at 1280px+. Contact in footer only.
@@ -12,7 +13,7 @@ const navigation = await getSingleton('navigation', 'navigation');
 const venue = await getSingleton('venueSettings', 'settings');
 
 const { transparent = true } = Astro.props;
-const currentPath = Astro.url.pathname;
+const currentPath = pagePath(Astro.url);
 
 // Phone comes from venueSettings (the single NAP source); formatPhone renders (858) 223-9405.
 const phoneRaw = import.meta.env.PUBLIC_VENUE_PHONE || venue.phoneFallback;
@@ -67,7 +68,7 @@ const mobileLinks = [
         {phoneDisplay}
       </a>
       <a
-        href={import.meta.env.PUBLIC_ORDER_URL}
+        href={venue.orderUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="site-nav__cta-order"
@@ -75,7 +76,7 @@ const mobileLinks = [
         set:text={`\n${navigation.ctaLabels.order}\n`}
       ></a>
       <a
-        href={import.meta.env.PUBLIC_RESERVATIONS_URL}
+        href={venue.reservationsUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="site-nav__cta-reserve"
@@ -117,8 +118,8 @@ const mobileLinks = [
       ))}
     </ul>
     <div class="site-nav__drawer-ctas">
-      <a href={import.meta.env.PUBLIC_RESERVATIONS_URL} target="_blank" rel="noopener noreferrer" class="site-nav__drawer-reserve" set:text={`\n${navigation.ctaLabels.reserveTable}\n`}></a>
-      <a href={import.meta.env.PUBLIC_ORDER_URL} target="_blank" rel="noopener noreferrer" class="site-nav__drawer-order" set:text={`\n${navigation.ctaLabels.orderOnline}\n`}></a>
+      <a href={venue.reservationsUrl} target="_blank" rel="noopener noreferrer" class="site-nav__drawer-reserve" set:text={`\n${navigation.ctaLabels.reserveTable}\n`}></a>
+      <a href={venue.orderUrl} target="_blank" rel="noopener noreferrer" class="site-nav__drawer-order" set:text={`\n${navigation.ctaLabels.orderOnline}\n`}></a>
       <a href={`tel:${phoneRaw}`} class="site-nav__drawer-phone">
         {phoneDisplay}
       </a>

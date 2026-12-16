@@ -194,9 +194,8 @@ export function resolveContent(value: any, images: Record<string, any>, env: Rec
 export function buildEnv(venue: any, env: Record<string, any>): Record<string, any> {
   return {
     ...env,
-    PUBLIC_RESERVATIONS_URL: venue?.reservationsUrl || env.PUBLIC_RESERVATIONS_URL,
-    PUBLIC_RESERVATIONS_URL_TOAST: venue?.reservationsUrlSecondary || env.PUBLIC_RESERVATIONS_URL_TOAST,
-    PUBLIC_ORDER_URL: venue?.orderUrl || env.PUBLIC_ORDER_URL,
+    PUBLIC_RESERVATIONS_URL: venue?.reservationsUrl,
+    PUBLIC_ORDER_URL: venue?.orderUrl,
     PUBLIC_SOCIAL_INSTAGRAM_URL: venue?.social?.instagram,
   };
 }

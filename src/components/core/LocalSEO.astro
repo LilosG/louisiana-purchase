@@ -1,4 +1,5 @@
 ---
+import { pagePath as getPagePath } from '../../utils/page-path';
 // src/components/core/LocalSEO.astro
 // Louisiana Purchase — Centralized SEO & AEO Engine
 //
@@ -69,7 +70,7 @@ const VENUE: VenueSchemaConfig = {
 
 // ─── Canonical URL Resolution ────────────────────────────────────────────────
 const siteUrl   = import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/, '') || venueSettings.domain;
-const pagePath  = Astro.url.pathname;
+const pagePath  = getPagePath(Astro.url);
 const resolvedCanonical = canonical
   ? `${siteUrl}${canonical}`
   : `${siteUrl}${pagePath}`;

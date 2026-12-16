@@ -108,7 +108,7 @@ const bottomDescription = `\n${venue.address.neighborhood}, ${venue.address.city
         <ul role="list" class="site-footer__nav-list">
           <li>
             <a
-              href={import.meta.env.PUBLIC_RESERVATIONS_URL}
+              href={venue.reservationsUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="site-footer__nav-link"
@@ -117,7 +117,7 @@ const bottomDescription = `\n${venue.address.neighborhood}, ${venue.address.city
           </li>
           <li>
             <a
-              href={import.meta.env.PUBLIC_ORDER_URL}
+              href={venue.orderUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="site-footer__nav-link"
@@ -140,7 +140,7 @@ const bottomDescription = `\n${venue.address.neighborhood}, ${venue.address.city
           </li>
         </ul>
         <a
-          href={import.meta.env.PUBLIC_RESERVATIONS_URL}
+          href={venue.reservationsUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="site-footer__reserve-btn"

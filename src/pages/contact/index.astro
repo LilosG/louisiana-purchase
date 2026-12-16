@@ -20,10 +20,9 @@ const PRIVATE_EVENTS_FORM_ANCHOR = eventsConfig.privateEventsFormAnchor;
 const blocks = (Array.isArray(pageContent.blocks) ? pageContent.blocks : []).map((block: any) => resolveContent(block?.props ?? {}, IMAGES, buildEnv(venue, import.meta.env)));
 const [reservations = {}, privateEvents = {}, orderOnline = {}] = Array.isArray(pageContent.contactMethods) ? pageContent.contactMethods : [];
 const contactMethodHrefs: Record<string, string | undefined> = {
-  reservations: venue?.reservationsUrl || import.meta.env.PUBLIC_RESERVATIONS_URL,
-  reservationsToast: venue?.reservationsUrlSecondary || import.meta.env.PUBLIC_RESERVATIONS_URL_TOAST,
+  reservations: venue.reservationsUrl,
   privateEvents: `/private-events#${PRIVATE_EVENTS_FORM_ANCHOR}`,
-  order: import.meta.env.PUBLIC_ORDER_URL,
+  order: venue.orderUrl,
 };
 const location = pageContent.location ?? {};
 const locationBody = `\n${location.bodyPrefix ?? ''}${VENUE_ADDRESS.crossStreet}${location.bodyMiddle ?? ''}${VENUE_ADDRESS.neighborhood}${location.bodySuffix ?? ''}\n`;

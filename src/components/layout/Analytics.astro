@@ -65,7 +65,7 @@ const GA_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
         document.addEventListener('click', function (e) {
           if (!(e.target instanceof Element)) return;
           if (navigator.globalPrivacyControl === true || window.lilosPrivacy.isOptedOut()) return;
-          var link = e.target.closest('a[href*="resy.com"], a[href*="toasttab.com"], a[href*="opentable.com"], a[href*="toast.app"], a[href^="tel:"]');
+          var link = e.target.closest('a[href*="resy.com"], a[href*="toasttab.com"], a[href*="toast.site"], a[href*="opentable.com"], a[href^="tel:"]');
           if (!link) return;
 
           var eventName = 'external_link_click';
@@ -74,10 +74,9 @@ const GA_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
             var href = link.href.toLowerCase();
             if (href.startsWith('tel:')) eventName = 'phone_click';
             else if (href.includes('opentable.com')) { eventName = 'reservation_click'; reservationSystem = 'opentable'; }
-            else if (href.includes('toast.app')) { eventName = 'reservation_click'; reservationSystem = 'toast_legacy'; }
             else if (href.includes('resy.com')) { eventName = 'reservation_click'; reservationSystem = 'resy'; }
-            else if (href.includes('giftcard')) eventName = 'gift_card_click';
-            else if (href.includes('toasttab.com')) eventName = 'order_click';
+            else if (href.includes('giftcard') || href.includes('findcard')) eventName = 'gift_card_click';
+            else if (href.includes('toast.site') || href.includes('toasttab.com')) eventName = 'order_click';
             else if (href.includes('catering')) eventName = 'catering_click';
           } catch (err) {}
 
