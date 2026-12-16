@@ -1,15 +1,11 @@
 /// <reference path="../.astro/types.d.ts" />
 
 // Louisiana Purchase — Typed Environment Variables
-// All transactional CTA URLs are bound here. No hardcoded external URLs are permitted in component files.
-// Populate values in .env and .env.production
+// Reservation, ordering and gift card links are NOT env vars: they live in
+// src/content/venueSettings/settings.json (editable in Keystatic) so every
+// button on the site reads one source. No hardcoded external URLs in components.
 
 interface ImportMetaEnv {
-  // ─── Transactional Platform Links ─────────────────────────────────
-  readonly PUBLIC_RESERVATIONS_URL:     string;   // Primary reservation link (OpenTable)
-  readonly PUBLIC_RESERVATIONS_URL_TOAST: string; // Secondary/legacy reservation link (Toast) — temporary dual-button period
-  readonly PUBLIC_ORDER_URL:            string;   // Toast Tab online ordering link
-
   // ─── Analytics & Tracking ─────────────────────────────────────────
   readonly PUBLIC_GA_MEASUREMENT_ID:    string;   // Google Analytics 4 Measurement ID
 
